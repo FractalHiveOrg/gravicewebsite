@@ -8,7 +8,8 @@ type Props = {
 };
 
 export function generateStaticParams() {
-  return productList.map((p) => ({ slug: p.slug }));
+  // NICO has its own page at app/products/nico.
+  return productList.filter((p) => p.slug !== "nico").map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

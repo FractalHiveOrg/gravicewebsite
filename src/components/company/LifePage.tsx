@@ -115,7 +115,7 @@ export function LifePage() {
         visual={
           <div className="gv-c-collage gv-c-collage-lg" aria-hidden="true">
             {HERO_PHOTOS.map((slot) => (
-              <ProductImage key={slot.id} slot={slot} className="gv-ph-dark" />
+              <ProductImage key={slot.id} slot={slot} tone="dark" />
             ))}
           </div>
         }

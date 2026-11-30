@@ -235,27 +235,6 @@ export function CareersPage() {
           </div>
         </div>
       </section>
-
-      <section data-cursor-surface="dark" className="gv-band gv-c-sec gv-c-dark">
-        <div className="gv-wrap gv-c-two gv-c-mid">
-          <div className="gv-c-stack">
-            <div className="gv-eyebrow">Life at Gravice</div>
-            <h2 className="gv-c-big-h">Work · Play · Learn.</h2>
-            <p className="gv-c-lead">
-              Serious work, with room to be curious. See how the team works, learns and celebrates.
-            </p>
-            {/* <a className="gv-textlink" href={LIFE_HREF}>
-              See life at Gravice →
-            </a> */}
-          </div>
-          <div className="gv-c-collage">
-            {LIFE_PHOTOS.map((slot) => (
-              <ProductImage key={slot.id} slot={slot} className="gv-ph-dark" />
-            ))}
-          </div>
-        </div>
-      </section>
-
       <CompanyClosing
         title="Don't see your role? Stay in touch."
         lede="Follow Gravice on LinkedIn and you'll hear first when we're hiring."

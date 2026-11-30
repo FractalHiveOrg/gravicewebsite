@@ -285,7 +285,7 @@ export function ProductPage({ product }: Props) {
           <div className={`gv-p-grid${product.features.length % 3 === 0 ? " gv-p-grid-3" : ""}`}>
             {product.features.map((f, i) => (
               <article key={f.title} className="gv-p-feat">
-                <ProductImage slot={images.features[i]} className="gv-ph-card" />
+                <ProductImage slot={images.features[i]} className="mb-2 aspect-[1.6]" />
                 <h3>{f.title}</h3>
                 <p>{f.body}</p>
               </article>

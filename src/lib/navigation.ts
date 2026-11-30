@@ -19,7 +19,7 @@ import {
 
 /** GraviceOS platform page. */
 export const PLATFORM_HREF = "/platform";
-export const NICO_HREF = "https://nico.gravicesolutions.com/";
+export const NICO_HREF = "/products/nico";
 
 export type CardLink = {
   label: string;
@@ -46,7 +46,6 @@ export const products: (CardLink & { symbol: string })[] = [
     href: NICO_HREF,
     symbol: "/NicoSymbol.svg",
     description: "Reads the paperwork your business runs on, and does the work that follows.",
-    external: true,
   },
 ];
 

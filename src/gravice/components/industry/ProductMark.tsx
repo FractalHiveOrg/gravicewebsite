@@ -11,7 +11,7 @@ import { NicoSymbol } from '@/components/NicoSymbol';
 export const PRODUCT_META: Record<GraviceProduct, { name: string; letter: string; color: string; href: string }> = {
   elevaterm: { name: 'ElevateRM', letter: 'E', color: '#5B3E9E', href: '/products/elevaterm' },
   vtrack: { name: 'V-Track', letter: 'V', color: '#24467A', href: '/products/v-track' },
-  nico: { name: 'NICO', letter: 'N', color: '#B4501F', href: 'https://nico.gravicesolutions.com' },
+  nico: { name: 'NICO', letter: 'N', color: '#B4501F', href: '/products/nico' },
 };
 
 export function ProductMark({ product, size = 48, className }: { product: GraviceProduct; size?: number; className?: string }) {

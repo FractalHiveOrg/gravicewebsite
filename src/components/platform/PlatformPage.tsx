@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/Button";
 import { HeroGlobe } from "@/gravice/components/HeroGlobe";
+import { NICO_HREF } from "@/lib/navigation";
 import { PlatformCapabilities } from "./PlatformCapabilities";
 import { ProblemVisual } from "./ProblemVisual";
 import { SecurityActivity } from "./SecurityActivity";
@@ -16,7 +17,6 @@ import { SecurityActivity } from "./SecurityActivity";
  */
 
 const CONTACT = "/company/contact";
-const NICO_APP = "https://nico.gravicesolutions.com/";
 
 /* —— Shared pieces —— */
 
@@ -82,9 +82,9 @@ const PRODUCTS = [
     name: "Nico",
     symbol: "/NicoSymbolNavy.svg",
     line: "Reads the paperwork your business runs on, and does the work that follows.",
-    cta: "Visit Nico",
-    href: NICO_APP,
-    external: true,
+    cta: "Explore Nico",
+    href: NICO_HREF,
+    external: false,
   },
 ];
 
