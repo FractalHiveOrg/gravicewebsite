@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 
 const pillars = [
@@ -19,6 +18,15 @@ const pillars = [
     body: "Every deal has to work for both partners. That is how we build long relationships with the institutions we serve.",
   },
 ];
+
+const partners = [
+  { name: "Microsoft", src: "/partners/microsoft.png", width: 214, height: 60, className: "h-9" },
+  { name: "Anthropic", src: "/partners/anthropic.png", width: 432, height: 64, className: "h-5 contrast-125" },
+  { name: "Redington", src: "/partners/redington.png", width: 380, height: 100, className: "h-9" },
+];
+
+/** Logos per half of the track; enough that one half is wider than the container. */
+const marqueeSet = [...partners, ...partners];
 
 export function WhyGravice() {
   return (
@@ -56,6 +64,40 @@ export function WhyGravice() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal className="mt-20 flex flex-col items-center gap-10 border-t border-navy-100 pt-14">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.96px] text-pull-orange-deep">
+            Partnerships
+          </p>
+
+          <div className="w-full overflow-hidden mask-[linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+            <ul
+              aria-label="Our partners"
+              className="flex w-max animate-marquee hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center"
+            >
+              {[0, 1].map((half) =>
+                marqueeSet.map((p, i) => {
+                  const duplicate = half === 1 || i >= partners.length;
+                  return (
+                    <li
+                      key={`${half}-${i}`}
+                      aria-hidden={duplicate || undefined}
+                      className={`flex shrink-0 items-center px-8 md:px-12 ${duplicate ? "motion-reduce:hidden" : ""}`}
+                    >
+                      <Image
+                        src={p.src}
+                        alt={p.name}
+                        width={p.width}
+                        height={p.height}
+                        className={`${p.className} w-auto mix-blend-multiply`}
+                      />
+                    </li>
+                  );
+                }),
+              )}
+            </ul>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -42,6 +42,7 @@
   --animate-nav-from-end: nav-fade-in 0.25s var(--ease-nav) both, nav-from-end 0.5s var(--ease-nav) both;
   --animate-nav-to-start: nav-fade-out 0.25s var(--ease-nav) both, nav-to-start 0.5s var(--ease-nav) both;
   --animate-nav-to-end: nav-fade-out 0.25s var(--ease-nav) both, nav-to-end 0.5s var(--ease-nav) both;
+  --animate-marquee: marquee 40s linear infinite;
 
   @keyframes nav-fade-in {
     from { opacity: 0; }
@@ -63,6 +64,11 @@
   }
   @keyframes nav-to-end {
     to { transform: translateX(20%); }
+  }
+
+  /* Partner logo marquee: the track holds two identical halves, so -50% loops seamlessly. */
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
   }
 }
 

@@ -53,7 +53,7 @@ export function SiteFooter() {
             growing businesses. Its products are ElevateRM, V-Track, and NICO.
           </p>
           <a
-            href="https://www.linkedin.com/company/graviceposts/"
+            href="https://www.linkedin.com/company/gravice/posts/"
             target="_blank"
             rel="noreferrer"
           >

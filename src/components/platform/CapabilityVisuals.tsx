@@ -5,15 +5,19 @@ import {
   Building2,
   Calculator,
   Check,
+  Clock,
   ContactRound,
   Database,
   Eye,
   Folder,
   IdCard,
+  IndianRupee,
   Lock,
+  Mail,
   MessageCircle,
   Share2,
   Shield,
+  Sparkle,
   Sparkles,
   TriangleAlert,
   User,
@@ -40,6 +44,7 @@ function AppWindow({
   logo,
   title,
   titleIcon,
+  large = false,
   children,
 }: {
   left: number;
@@ -47,17 +52,26 @@ function AppWindow({
   logo: string;
   title: string;
   titleIcon?: ReactNode;
+  /** Taller header rows and a bigger logo, as drawn for the Intelligence stage. */
+  large?: boolean;
   children: ReactNode;
 }) {
+  const logoSize = large ? 40 : 28;
   return (
     <div
       style={{ left, top }}
       className="absolute h-[560px] w-[700px] overflow-hidden rounded-tl-[22px] border-t-[10px] border-l-[10px] border-[#1f3b63] bg-white"
     >
-      <div className="flex h-[51px] items-center border-b border-[#ece9e2] px-[18px]">
-        <Image src={logo} alt="" width={28} height={28} unoptimized />
+      <div
+        className={`flex items-center border-b border-[#ece9e2] ${large ? "h-[60px] px-5" : "h-[51px] px-[18px]"}`}
+      >
+        <Image src={logo} alt="" width={logoSize} height={logoSize} unoptimized />
       </div>
-      <div className="flex h-[60px] items-center gap-3 border-b border-[#ece9e2] px-[18px]">
+      <div
+        className={`flex items-center border-b border-[#ece9e2] ${
+          large ? "h-[77px] gap-3.5 px-5" : "h-[60px] gap-3 px-[18px]"
+        }`}
+      >
         {titleIcon}
         <p className="text-[20px] font-semibold text-deep-space">{title}</p>
       </div>
@@ -317,9 +331,9 @@ export function SecureStage() {
 /* —— 4 · Intelligence built in —— */
 
 const FLOW_NODES = [
-  { top: 224, w: 319, label: "If…", text: "invoice is on hold for 7+ days" },
-  { top: 300, w: 276, label: "And…", text: "amount is over ₹1,00,000" },
-  { top: 376, w: 383, label: "Then…", text: "Send a weekly summary to the Finance head" },
+  { w: 318, label: "If...", text: "An invoice is on hold for 7+ days", icon: Clock },
+  { w: 299, label: "and...", text: "The amount is over ₹1,00,000", icon: IndianRupee },
+  { w: 312, label: "then...", text: "Email a weekly summary to the Finance head", icon: Mail },
 ];
 
 export function IntelligenceStage() {
@@ -330,6 +344,7 @@ export function IntelligenceStage() {
         top={36}
         logo="/NicoSymbolNavy.svg"
         title="Workflow builder"
+        large
         titleIcon={
           <span className="flex size-10 items-center justify-center rounded-lg bg-deep-space">
             <Zap className="size-5 text-pull-orange" strokeWidth={1.75} />
@@ -337,39 +352,44 @@ export function IntelligenceStage() {
         }
       >
         <div
-          className="h-full"
-          style={{ backgroundImage: "radial-gradient(#ddd9cf 1.2px, transparent 1.6px)", backgroundSize: "26px 26px" }}
+          className="h-full bg-[#f5f3ee]"
+          style={{ backgroundImage: "radial-gradient(#d6d1c5 1px, transparent 1.4px)", backgroundSize: "16px 16px" }}
         />
       </AppWindow>
 
-      {FLOW_NODES.map((n) => (
-        <div
-          key={n.top}
-          style={{ top: n.top, left: 216, width: n.w }}
-          className={`absolute flex h-[59px] items-center gap-3 rounded-xl border border-[#e8e4db] bg-white px-2.5 ${SHADOW}`}
-        >
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-deep-space">
-            <Sparkles className="size-5 text-paper" strokeWidth={1.5} />
-          </span>
-          <span className="flex min-w-0 flex-col whitespace-nowrap">
-            <span className="text-[12px] text-[#8a93a0]">{n.label}</span>
-            <span className="text-[16px] font-semibold text-deep-space">{n.text}</span>
-          </span>
-        </div>
-      ))}
+      {/* The workflow being built: three steps joined by short orange connectors. */}
+      <div className="absolute top-[218px] left-[345px] flex flex-col items-start">
+        {FLOW_NODES.map((n, i) => (
+          <div key={n.label} className="flex flex-col items-start">
+            {i > 0 && <span className="ml-[171px] h-[17px] w-0.5 bg-pull-orange/70" />}
+            <div
+              style={{ width: n.w }}
+              className={`flex min-h-[59px] items-center gap-3.5 rounded-xl border border-[#e8e4db] bg-white py-2 pr-3 pl-2 ${SHADOW}`}
+            >
+              <span className="flex size-[42px] shrink-0 items-center justify-center rounded-lg bg-deep-space">
+                <n.icon className="size-5 text-paper" strokeWidth={1.75} />
+              </span>
+              <span className="flex min-w-0 flex-col">
+                <span className="text-[13px] leading-[17px] text-[#6b7380]">{n.label}</span>
+                <span className="text-[16px] leading-[18px] font-semibold text-deep-space">{n.text}</span>
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
 
       <div className="absolute top-[250px] left-6 w-[309px] overflow-hidden rounded-xl border-2 border-pull-orange bg-white shadow-[0_12px_28px_rgba(13,26,43,0.2)]">
-        <div className="flex h-[46px] items-center gap-2 border-b border-[#ece9e2] px-3.5">
-          <Sparkles className="size-[18px] text-pull-orange" strokeWidth={1.75} />
+        <div className="flex h-[50px] items-center gap-2 border-b border-[#ece9e2] px-4">
+          <Sparkle className="size-6 text-pull-orange" strokeWidth={1.5} />
           <p className="flex-1 text-[16px] font-semibold text-deep-space">Gravice Intelligence</p>
-          <X className="size-[16px] text-[#8a93a0]" strokeWidth={1.75} />
+          <X className="size-5 text-[#8a93a0]" strokeWidth={1.5} />
         </div>
-        <div className="flex flex-col gap-3 p-3.5">
-          <p className="ml-4 rounded-xl bg-[#efebe4] px-3.5 py-3 text-[14px] leading-[1.45] text-deep-space">
+        <div className="flex flex-col gap-3 px-4 pt-[18px] pb-3.5">
+          <p className="ml-[22px] rounded-xl bg-[#efebe4] px-3.5 py-3 text-[14px] leading-[1.45] text-deep-space">
             Every Monday, email the Finance head a summary of invoices on hold for over 7 days and above ₹1 lakh.
           </p>
           <p className="flex items-center gap-2 text-[14px] text-[#b4501f]">
-            <Sparkles className="size-[15px]" strokeWidth={1.75} />
+            <Sparkle className="size-[17px]" strokeWidth={1.75} />
             Building your workflow...
           </p>
         </div>

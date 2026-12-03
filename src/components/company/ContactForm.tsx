@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 
-const TOPICS = ["Product demo", "ElevateRM", "V-Track", "NICO", "Partnership", "Press", "Something else"];
+const TOPICS = ["Product demo", "ElevateRM", "V-Track", "NICO", "Relay", "Relay Pro", "Partnership", "Press", "Something else"];
 
 /** Contact form. No backend yet: submitting opens the visitor's mail app with the message filled in. */
 export function ContactForm({ email }: { email: string }) {

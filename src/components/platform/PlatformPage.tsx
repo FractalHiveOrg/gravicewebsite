@@ -1,10 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChartColumn,
+  Check,
+  FileText,
+  MessageCircle,
+  Split,
+  Zap,
+} from "lucide-react";
 import { Button } from "@/components/Button";
 import { HeroGlobe } from "@/gravice/components/HeroGlobe";
-import { NICO_HREF } from "@/lib/navigation";
+import { NICO_HREF, kits } from "@/lib/navigation";
 import { PlatformCapabilities } from "./PlatformCapabilities";
 import { ProblemVisual } from "./ProblemVisual";
 import { SecurityActivity } from "./SecurityActivity";
@@ -212,7 +221,7 @@ function Foundation() {
               <span key={p.name} className="h-7 w-0.5 bg-pull-orange/70" />
             ))}
           </div>
-          <div className="relative h-[107px] w-full overflow-hidden rounded-2xl border border-paper/12 bg-[#13233a]">
+          <div className="relative h-[107px] w-full overflow-hidden rounded-2xl border border-pull-orange bg-[#13233a]">
             {/* Dots fan out from the bottom-right corner, where the core glows. */}
             <Image
               src="/platform/bar-core-glow.svg"
@@ -367,7 +376,15 @@ function HowItFits() {
   );
 }
 
-const KITS = [
+type Kit = {hideContact?:boolean, name: string; headline: string; line: string; bullets: string[] };
+
+/** Same icon each kit has in the header menu (lib/navigation). */
+function KitIcon({ name }: { name: string }) {
+  const Icon = kits.find((k) => k.label === name)?.icon;
+  return Icon ? <Icon aria-hidden className="size-6 shrink-0 text-pull-orange" strokeWidth={1.5} /> : null;
+}
+
+const KITS: Kit[] = [
   {
     name: "Relay",
     headline: "Put approvals and alerts into any process.",
@@ -380,65 +397,151 @@ const KITS = [
   },
   {
     name: "Relay Pro",
-    headline: "Relay that understands what it’s routing, and acts on it.",
-    line: "Everything in Relay, with Gravice Intelligence and MCP at its core.",
+    headline: "Relay, connected to the tools your teams use.",
+    line: "Everything in Relay, plus MCP. Your other tools and AI assistants can start, check and act on Relay workflows.",
     bullets: [
       "Everything in Relay: steps, approvals, checks and alerts",
-      "Gravice Intelligence reads documents and data, such as an invoice or a notice",
-      "MCP connects Gravice Intelligence to your tools, so it can act inside them",
-    ],
-  },
-  {
-    name: "Conduit",
-    headline: "Connect your product to the systems your customers use.",
-    line: "Conduit links your software to the tools around it, so data moves without manual exports.",
-    bullets: [
-      "Connect to the tools your customers already run",
-      "Move data in and out, with no manual exports",
-      "Keep every sync on the record",
+      "MCP connects Relay to the tools and AI assistants you already use",
+      "Start and act on workflows from outside the app",
     ],
   },
 ];
+
+const CONDUIT: Kit = {
+   hideContact:true,
+  name: "Conduit",
+  headline: "Connect your product to the systems your customers use.",
+  line: "Conduit links your software to the tools around it, so data moves without manual exports. Add it to Relay or Relay Pro.",
+  bullets: [
+    "Connect to the tools your customers already run",
+    "Move data in and out, with no manual exports",
+    "Keep every sync on the record",
+  ],
+};
+
+const INTELLIGENCE_FEATURES = [
+  {
+    title: "Reads any document",
+    body: "Pulls data from invoices, notices and forms, accurately and at speed.",
+    icon: FileText,
+  },
+  {
+    title: "Answers from your knowledge",
+    body: "Ask in plain language and get answers from your organisation’s own data.",
+    icon: MessageCircle,
+  },
+  { title: "Builds workflows", body: "Describe what you need and it creates the workflow in Relay.", icon: Zap },
+  {
+    title: "Summarises and reports",
+    body: "Turns documents and activity into summaries and reports on request.",
+    icon: ChartColumn,
+  },
+  {
+    title: "Takes the next step",
+    body: "Updates records and moves work forward, with every action on the trail.",
+    icon: Check,
+  },
+  {
+    title: "Routes approvals intelligently",
+    body: "Sends each approval to the right person, based on your Relay workflows.",
+    icon: Split,
+  },
+];
+
+/** White kit card: name and contact on top, pitch beside "What it does", included features below. */
+function KitCard({ kit }: { kit: Kit }) {
+  return (
+    <article className="flex flex-col gap-6 rounded-[20px] border border-[#e4e0d6] bg-white p-6 sm:p-8">
+      <div className="flex items-center justify-between gap-4">
+        <h3 className="flex items-center gap-3 font-serif text-[30px] leading-tight text-deep-space">
+          <KitIcon name={kit.name} />
+          {kit.name}
+        </h3>
+       {!kit.hideContact&& <Button href={CONTACT} size="sm">
+          Contact us
+        </Button>}
+      </div>
+      <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_1px_minmax(0,1fr)] md:gap-8">
+        <div className="flex flex-col gap-4">
+          <p className="text-[19px] font-semibold leading-[1.4] text-deep-space">{kit.headline}</p>
+          <p className="text-[15px] leading-[1.6] text-[#5a6472]">{kit.line}</p>
+        </div>
+        <span aria-hidden className="hidden bg-[#e4e0d6] md:block" />
+        <div className="flex flex-col gap-4">
+          <p className="text-[12px] font-semibold uppercase tracking-[1.44px] text-[#5a6472]">What it does</p>
+          <ul className="flex flex-col gap-3">
+            {kit.bullets.map((b) => (
+              <li key={b} className="flex items-start gap-3 text-[15px] leading-normal text-deep-space">
+                <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-pull-orange" />
+                {b}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <p className="mt-auto rounded-lg bg-paper px-3 py-2 text-[13px] font-medium text-[#5a6472]">
+        Included: secure sign-in and full audit trail
+      </p>
+    </article>
+  );
+}
+
+function IntelligenceCard() {
+  return (
+    <article className="flex flex-col gap-6 rounded-[20px] bg-deep-space p-6 sm:p-8">
+      <div className="flex items-center justify-between gap-4">
+        <h3 className="flex items-center gap-3 font-serif text-[30px] leading-tight text-paper">
+          <KitIcon name="Gravice Intelligence" />
+          Gravice Intelligence
+        </h3>
+       
+      </div>
+      <div className="flex flex-col gap-2">
+        <p className="text-[19px] font-semibold leading-[1.4] text-paper">
+          An intelligence layer that knows your organisation.
+        </p>
+        <p className="text-[15px] leading-[1.6] text-navy-200">
+          Add it to Relay or Relay Pro and your workflows can read, decide, answer and build for you, using your
+          organisation’s own information.
+        </p>
+      </div>
+      <span aria-hidden className="h-px w-full bg-paper/12" />
+      <p className="text-[12px] font-semibold uppercase tracking-[1.44px] text-pull-orange">What it does</p>
+      <ul className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+        {INTELLIGENCE_FEATURES.map((f) => (
+          <li key={f.title} className="flex items-start gap-4">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#22324d]">
+              <f.icon aria-hidden className="size-[18px] text-pull-orange" strokeWidth={1.75} />
+            </span>
+            <span className="flex flex-col gap-1.5">
+              <span className="text-[15px] font-semibold text-paper">{f.title}</span>
+              <span className="text-[14px] leading-[1.55] text-navy-200">{f.body}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
 
 function Kits() {
   return (
     <section id="kits" data-cursor-surface="light" className="scroll-mt-(--gv-header-h) bg-paper">
       <div className={`${WRAP} ${BAND} flex flex-col gap-12`}>
-        <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
-          <SectionHeading
-            eyebrow="Kits"
-            title="GraviceOS, inside your software."
-            lede="Ready-made kits for software companies. Use the same foundation our products run on, without building it yourself."
-          />
-         
-        </div>
-        <div className="grid gap-6 lg:grid-cols-3">
+        <SectionHeading
+          eyebrow="Kits"
+          title="GraviceOS, inside your software."
+          lede="Start with Relay or Relay Pro, then add Conduit or Gravice Intelligence when you need them. Every kit includes secure sign-in and a full audit trail."
+        />
+        <div className="grid gap-6 lg:grid-cols-2">
           {KITS.map((k) => (
-            <article
-              key={k.name}
-              className="flex flex-col gap-5 rounded-[20px] border border-[#e4e0d6] bg-white p-6 sm:p-8"
-            >
-              <h3 className="font-serif text-[30px] text-deep-space">{k.name}</h3>
-              <p className="text-[19px] font-semibold leading-[1.4] text-deep-space">{k.headline}</p>
-              <p className="text-[15px] leading-[1.55] text-[#5a6472]">{k.line}</p>
-              <span aria-hidden className="h-px w-full bg-[#e4e0d6]" />
-              <p className="text-[12px] font-semibold uppercase tracking-[1.44px] text-[#5a6472]">What it does</p>
-              <ul className="flex flex-col gap-2.5">
-                {k.bullets.map((b) => (
-                  <li key={b} className="flex items-start gap-3 text-[15px] leading-normal text-deep-space">
-                    <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-pull-orange" />
-                    {b}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-auto rounded-lg bg-paper px-3 py-2 text-[13px] font-medium text-[#5a6472]">
-                Included: secure sign-in · full audit trail
-              </p>
-              <div className="pt-1">
-                <Button href={CONTACT}>Contact us</Button>
-              </div>
-            </article>
+            <KitCard key={k.name} kit={k} />
           ))}
+        </div>
+        <div className="flex flex-col gap-6">
+          <Eyebrow>Add-ons</Eyebrow>
+          <KitCard kit={CONDUIT} />
+          <IntelligenceCard />
         </div>
       </div>
     </section>
@@ -537,6 +640,9 @@ function Closing() {
   return (
     <section data-cursor-surface="dark" className="bg-deep-space">
       <div className={`${WRAP} flex flex-col items-center gap-8 py-16 text-center sm:py-30`}>
+        <div aria-hidden className="relative aspect-square w-full max-w-[220px]">
+          <HeroGlobe playIntro={false} followCursor={false} />
+        </div>
         <SectionHeading
           dark
           eyebrow="Get started"

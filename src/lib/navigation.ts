@@ -4,6 +4,7 @@ import {
   FileText,
   Info,
   Landmark,
+  Link,
   Mail,
   Newspaper,
   Plug,
@@ -88,8 +89,13 @@ export const kits: Kit[] = [
   { label: "Relay", icon: Workflow, description: "Put approvals and alerts into any process." },
   {
     label: "Relay Pro",
-    icon: Sparkle,
-    description: "Relay plus Gravice intelligence, connected to your tools through MCP.",
+    icon: Link,
+    description: "Relay, connected to your tools and AI assistants.",
   },
   { label: "Conduit", icon: Plug, description: "Connect your product to the systems your customers use." },
+  {
+    label: "Gravice Intelligence",
+    icon: Sparkle,
+    description: "Reads documents, answers questions, builds workflows and routes approvals.",
+  },
 ];
