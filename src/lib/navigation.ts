@@ -43,7 +43,7 @@ export const products: (CardLink & { symbol: string })[] = [
     description: "Every collateral revaluation tracked and on time, with nothing missed.",
   },
   {
-    label: "Nico",
+    label: "NICO",
     href: NICO_HREF,
     symbol: "/NicoSymbol.svg",
     description: "Reads the paperwork your business runs on, and does the work that follows.",

@@ -225,7 +225,7 @@ export function ProductPage({ product }: Props) {
                     clarityEvent="nico_explore_click"
                     claritySource="product_hero"
                   >
-                    Try Nico for Free
+                    Try NICO for Free
                   </Button>
                   <Button
                     href={`/demo?product=${product.slug}`}

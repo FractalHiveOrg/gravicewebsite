@@ -24,7 +24,7 @@ const CAPABILITIES: Capability[] = [
   {
     title: "Automate the flow",
     body: "Move work through the right steps, apply your checks and alert the right person, without writing code.",
-    example: "In Nico: an invoice is checked and routed for approval.",
+    example: "In NICO: an invoice is checked and routed for approval.",
     visual: <AutomateStage />,
   },
   {
@@ -42,7 +42,7 @@ const CAPABILITIES: Capability[] = [
   {
     title: "Intelligence built in",
     body: "Ask in plain language and Gravice Intelligence gets it done. It can build a workflow, summarise a document, create a report or take an action for you.",
-    example: "In Nico: one sentence becomes a working workflow.",
+    example: "In NICO: one sentence becomes a working workflow.",
     visual: <IntelligenceStage />,
   },
 ];

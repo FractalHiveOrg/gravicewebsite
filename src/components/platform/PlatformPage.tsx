@@ -88,10 +88,10 @@ const PRODUCTS = [
     href: CONTACT,
   },
   {
-    name: "Nico",
+    name: "NICO",
     symbol: "/NicoSymbolNavy.svg",
     line: "Reads the paperwork your business runs on, and does the work that follows.",
-    cta: "Explore Nico",
+    cta: "Explore NICO",
     href: NICO_HREF,
     external: false,
   },
@@ -123,7 +123,7 @@ function Hero() {
             The operating layer behind every Gravice product.
           </h1>
           <p className="max-w-[640px] text-[clamp(1.0625rem,1.6vw,1.1875rem)] leading-normal text-navy-200">
-           The same foundation that runs ElevateRM, V-Track and Nico. Use it through our products, or build on it with our kits.
+           The same foundation that runs ElevateRM, V-Track and NICO. Use it through our products, or build on it with our kits.
           </p>
           <div className="flex flex-wrap gap-3.5">
             <Button href={CONTACT}>Contact us</Button>
@@ -594,7 +594,7 @@ function BuiltOn() {
         <SectionHeading
           eyebrow="Built on GraviceOS"
           title="Proven in our own products."
-          lede="ElevateRM, V-Track and Nico run on GraviceOS every day, for banks, lenders and businesses."
+          lede="ElevateRM, V-Track and NICO run on GraviceOS every day, for banks, lenders and businesses."
         />
         <div className="grid gap-6 md:grid-cols-3">
           {PRODUCTS.map((p) => {
