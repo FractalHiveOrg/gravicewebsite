@@ -179,24 +179,27 @@ const INDUSTRIES: { title: string; body: string; href?: string }[] = [
   {
     title: "Accounting",
     body: "Invoices and bills read, checked and posted to Tally or Zoho Books, so the books close on time.",
+    href:"https://nico.gravicesolutions.com/accounting"
   },
   {
     title: "Manufacturing",
     body: "Purchase orders, delivery notes and supplier invoices captured and matched as they arrive.",
-    // href: "/industries/manufacturing",
+    href: "https://nico.gravicesolutions.com/manufacturing",
   },
   {
     title: "Banking",
     body: "Loan files, KYC documents and lender notices read, checked and routed to the right team.",
-    // href: "/industries/financial-institutions",
+    href: "https://nico.gravicesolutions.com/banking",
   },
   {
     title: "Healthcare",
     body: "Patient forms, claims and supplier bills processed without anyone retyping them.",
+    href:"https://nico.gravicesolutions.com/healthcare"
   },
   {
     title: "Studio",
     body: "Client briefs, contracts and invoices kept in one place, with nothing chased by hand.",
+    href:"https://nico.gravicesolutions.com/studio"
   },
 ];
 
